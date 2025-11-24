@@ -1,0 +1,16 @@
+import pandas as pd
+
+df = pd.read_csv("231213_dmg01_01.csv", skiprows=23, usecols=[0,1,2,3,4,5])
+df2 = pd.read_csv("231213_dmg01_01.csv", skiprows=23, usecols=[0,1,2,3,4,5]).values
+df_multiplied = df.copy()
+df_multiplied.iloc[:, 1:6] = df_multiplied.iloc[:, 1:6] * 9800
+for i in range(1, 6):
+    df_multiplied[f'v{i}'] = df_multiplied.iloc[:, i] * (df_multiplied.iloc[:, 0] - df_multiplied.iloc[:, 0].shift(1)).fillna(0)
+
+
+if __name__ == '__main__':
+    print(df)
+    print("-------------------------")
+    print(df_multiplied)
+    print(df_multiplied.values[0])
+    print(df_multiplied.values[0][0])
